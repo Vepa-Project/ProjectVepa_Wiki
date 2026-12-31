@@ -249,11 +249,22 @@ h1.article-title {
 }
 
 .page-header::after {
-  content: "出典: ProjectVepa Wiki";
+  content: "出典: Project Vepa";
   display: block;
   font-size: 0.8rem;
   color: var(--wiki-text-muted);
   margin-top: 0.25rem;
+}
+
+/* トップページ（index）は Wikipedia メインページ同様に標準のH1・出典行を非表示 */
+body[data-slug="index"] {
+  .page-header {
+    display: none !important;
+  }
+
+  .center {
+    padding-top: 1.5rem !important;
+  }
 }
 
 /* 6. リンク（Quartz既定の角丸ハイライト背景・太字を解除しWikipedia青リンクへ） */
@@ -286,6 +297,147 @@ a.redlink {
   }
 }
 
+/* 6.5 メインページ（Wikipedia トップページ風ボックス） */
+.mp-banner {
+  background-color: #f9f9f9;
+  border: 1px solid #dddddd;
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 1.1rem;
+  text-align: center;
+}
+
+.mp-banner-title {
+  font-family: var(--wiki-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin: 0 0 0.3rem;
+}
+
+.mp-banner-sub {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  color: var(--wiki-text-muted);
+}
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .mp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mp-box {
+  border: 1px solid var(--wiki-border-light);
+  padding: 0.75rem 0.95rem 0.9rem;
+  background-color: var(--wiki-bg-subtle);
+
+  h2.mp-box-header {
+    font-family: var(--wiki-sans) !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    color: var(--dark);
+    margin: 0 0 0.7rem 0 !important;
+    padding: 0.32rem 0.6rem !important;
+    border: 1px solid transparent;
+  }
+}
+
+.mp-box-green {
+  background-color: #f5fffa;
+  border-color: #cef2e0;
+
+  h2.mp-box-header {
+    background-color: #cef2e0;
+    border-color: #a3bfb1;
+  }
+}
+
+.mp-box-blue {
+  background-color: #f5faff;
+  border-color: #cedff2;
+
+  h2.mp-box-header {
+    background-color: #cedff2;
+    border-color: #a3b0bf;
+  }
+}
+
+.mp-box-purple {
+  background-color: #faf5ff;
+  border-color: #ddcef2;
+
+  h2.mp-box-header {
+    background-color: #ddcef2;
+    border-color: #afa3bf;
+  }
+}
+
+.mp-box-body {
+  font-size: 0.9rem;
+  line-height: 1.65;
+
+  p:first-child {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin: 0.35rem 0;
+  }
+}
+
+table.mp-spec-table {
+  width: 100%;
+  margin: 0 !important;
+  border-collapse: collapse;
+  background-color: transparent !important;
+  border: none !important;
+  font-size: 0.85rem !important;
+
+  th,
+  td {
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 0.35rem 0.45rem !important;
+    text-align: left !important;
+    background-color: transparent !important;
+    vertical-align: top;
+  }
+
+  th {
+    width: 34%;
+    font-weight: 700;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: none !important;
+  }
+}
+
 /* 7. 記事本文・見出し・引用・水平線 */
 article {
   font-size: 0.94rem;
@@ -297,7 +449,7 @@ article {
   }
 
   /* overflow: hidden により、h2 の下線が右寄せインフォボックスを突き抜けない */
-  h2 {
+  h2:not(.mp-box-header) {
     font-family: var(--wiki-serif);
     font-weight: 400;
     font-size: 1.45rem;
@@ -351,7 +503,7 @@ article {
   }
 
   /* 通常テーブル（Wikipediaの wikitable 風） */
-  table:not(.infobox):not(.infobox-table):not(.navbox) {
+  table:not(.infobox):not(.infobox-table):not(.navbox):not(.mp-spec-table) {
     border-collapse: collapse;
     border: 1px solid var(--wiki-border);
     background-color: var(--wiki-bg-subtle);

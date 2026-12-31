@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "1a5d9c8d9aa92d3d",
+    "type": "split",
+    "children": [
+      {
+        "id": "4c877bbb5a7aa005",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "714d07fe88aa4730",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新規タブ"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "68650172f02f6eae",
+    "type": "split",
+    "children": [
+      {
+        "id": "c75e6c35b8a127a7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cc54a10b3143b8e1",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "ファイルエクスプローラ"
+            }
+          },
+          {
+            "id": "cd146c03e69ddb9e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "byRelevance"
+              },
+              "icon": "lucide-search",
+              "title": "検索"
+            }
+          },
+          {
+            "id": "8c92b19adc59e32b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "ブックマーク"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "cff0b5af3a47889d",
+    "type": "split",
+    "children": [
+      {
+        "id": "a1781cd414528a1c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "112f28a2013b7cd4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "index.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "バックリンク"
+            }
+          },
+          {
+            "id": "483f744dcdafb8b9",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "index.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "アウトゴーイングリンク"
+            }
+          },
+          {
+            "id": "be2ac72f6bc5de5f",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "タグ"
+            }
+          },
+          {
+            "id": "75fc77bfd758654a",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "すべてのプロパティ"
+            }
+          },
+          {
+            "id": "3c2e7991d4d7281d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "index.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "アウトライン"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:クイックスイッチャーを開く": false,
+      "graph:グラフビューを開く": false,
+      "canvas:新規キャンバスを作成": false,
+      "daily-notes:今日のデイリーノートを開く": false,
+      "templates:テンプレートを挿入": false,
+      "command-palette:コマンドパレットを開く": false,
+      "bases:新規ベースを作成": false
+    }
+  },
+  "active": "cc54a10b3143b8e1",
+  "lastOpenFiles": [
+    "images/diagrams/diagram_文字_書き順.png",
+    "images/diagrams/diagram_文字_文章の見本.png",
+    "images/diagrams/diagram_文字_文字一覧.png",
+    "images/emblems/現代/badge_連邦の略章_小.svg",
+    "images/emblems/現代/badge_連邦の略章_小.png",
+    "images/emblems/現代/badge_連邦の略章_単色.svg",
+    "images/emblems/現代/badge_連邦の略章_単色.png",
+    "images/emblems/現代/badge_連邦の略章.svg",
+    "images/emblems/現代/badge_連邦の略章.png",
+    "images/emblems/現代/badge_連合の略章_小.svg",
+    "images/emblems/現代/badge_連合の略章_小.png",
+    "images/regions/首都直轄区",
+    "images/regions/ハルヴェナ共和国",
+    "images/regions/トレヴァ共和国",
+    "images/regions/シラーナ共和国",
+    "images/emblems/現代",
+    "images/emblems/拡大の時代",
+    "images/emblems/分裂の時代",
+    "images/history/拡大の時代",
+    "images/history/前五期",
+    "images/history/分裂の時代",
+    "05_交通・文化/index.md",
+    "04_都市/index.md",
+    "03_行政・州/シラーナ共和国/index.md",
+    "03_行政・州/ハルヴェナ共和国/index.md",
+    "03_行政・州/トレヴァ共和国/index.md",
+    "03_行政・州/首都直轄区/index.md",
+    "03_行政・州/index.md",
+    "02_歴史/分裂の時代/index.md",
+    "02_歴史/拡大の時代/index.md",
+    "02_歴史/前五期/index.md",
+    "02_歴史/index.md",
+    "01_地理・気候/index.md",
+    "01_地理・気候/惑星ルーマ.md"
+  ]
+}
