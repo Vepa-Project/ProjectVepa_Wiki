@@ -108,19 +108,77 @@ body {
 }
 
 @media (max-width: 800px) {
+  .page > #quartz-body {
+    padding: 0 !important;
+  }
+
   .page > #quartz-body .sidebar.right {
     display: none !important;
   }
 
   .page > #quartz-body .sidebar.left {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
     background-color: var(--wiki-bg-subtle);
     border-bottom: 1px solid var(--wiki-border-subtle);
-    padding: 0.75rem 1rem !important;
+    padding: 0.65rem 1rem !important;
+
+    > .mobile-only,
+    > .spacer {
+      display: none !important;
+    }
+
+    > .explorer {
+      order: 1;
+      flex: 0 0 auto;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      button.explorer-toggle.mobile-explorer {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0.25rem !important;
+        border-bottom: none !important;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    > .page-title {
+      order: 2;
+      flex: 0 1 auto;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    > .flex-component {
+      order: 3;
+      flex: 0 0 auto;
+      margin: 0 0 0 auto !important;
+      min-width: 0;
+      justify-content: flex-end;
+    }
+
+    > .toc {
+      order: 4;
+      flex: 1 1 100%;
+      width: 100%;
+      min-width: 0;
+      margin: 0.25rem 0 0 !important;
+    }
   }
 
   .page > #quartz-body .page-header,
   .page > #quartz-body .center,
   .page > #quartz-body footer {
+    box-sizing: border-box;
     padding-left: 1rem;
     padding-right: 1rem;
   }
@@ -141,10 +199,35 @@ body {
   border-bottom: 1px solid var(--wiki-border-subtle);
 
   a {
-    color: var(--dark) !important;
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 1652 / 512;
+    background-image: url("./static/vepa_logo.png");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: contain;
+    color: transparent !important;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+    white-space: nowrap;
     text-decoration: none !important;
     &:hover {
       text-decoration: none !important;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .page-title {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    flex-shrink: 0;
+
+    a {
+      width: clamp(120px, 38vw, 155px);
     }
   }
 }
@@ -264,6 +347,15 @@ body[data-slug="index"] {
 
   .center {
     padding-top: 1.5rem !important;
+  }
+
+  article img[src*="vepa_top.png"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 1.1rem;
+    border-radius: 0;
   }
 }
 

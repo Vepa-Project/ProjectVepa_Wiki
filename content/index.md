@@ -7,7 +7,7 @@ title: メインページ
   <p class="mp-banner-sub">架空の惑星「ルーマ」の地理・歴史・国家・都市・交通をまとめる設定資料Wiki</p>
 </div>
 
-![[map_自然色.jpg]]
+![Project Vepa 惑星ルーマ](images/maps/vepa_top.png)
 
 ## はじめに
 - [[惑星ルーマ]]
