@@ -2,7 +2,8 @@
 title: 惑星ルーマ
 ---
 
-<table class="infobox">
+<aside class="infobox">
+<table class="infobox-table">
   <tr>
     <th colspan="2" class="infobox-title">惑星ルーマ</th>
   </tr>
@@ -22,13 +23,14 @@ title: 惑星ルーマ
   </tr>
   <tr>
     <th>連邦首都</th>
-    <td>[[プラーヴェン]]</td>
+    <td><a href="./プラーヴェン">プラーヴェン</a></td>
   </tr>
   <tr>
     <th>公用語</th>
     <td>ヴェーパ語</td>
   </tr>
 </table>
+</aside>
 
 **ルーマ**は、架空の惑星およびその世界観の総称である。現在は3つの共和国と首都直轄区からなる連邦体制をとる。
 
