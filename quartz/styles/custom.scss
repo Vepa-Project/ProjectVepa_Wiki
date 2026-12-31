@@ -52,13 +52,13 @@ body {
 
 /* 3. Wikipedia風 2カラムレイアウト（左ナビ＋広い記事本文、右サイドバーは非表示） */
 .page {
-  max-width: 1440px;
-  margin: 0 auto;
+  max-width: 100% !important;
+  margin: 0 !important;
 }
 
 @media (min-width: 801px) {
   .page > #quartz-body {
-    display: grid;
+    display: grid !important;
     grid-template-columns: 240px minmax(0, 1fr) !important;
     grid-template-areas:
       "grid-sidebar-left grid-header"
@@ -73,33 +73,33 @@ body {
   }
 
   .page > #quartz-body .sidebar.left {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
     overflow-y: auto;
     box-sizing: border-box;
-    width: 240px;
+    width: 240px !important;
     padding: 1.25rem 1rem 2rem !important;
-    background-color: var(--wiki-bg-subtle);
-    border-right: 1px solid var(--wiki-border-subtle);
+    background-color: var(--wiki-bg-subtle) !important;
+    border-right: 1px solid var(--wiki-border-subtle) !important;
     gap: 1rem;
   }
 
   .page > #quartz-body .page-header,
   .page > #quartz-body .center,
   .page > #quartz-body footer {
-    width: 100%;
-    max-width: 1020px;
+    width: 100% !important;
+    max-width: 1080px !important;
     margin-left: 0 !important;
     margin-right: auto !important;
-    padding-left: 2.25rem;
-    padding-right: 2.25rem;
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
     box-sizing: border-box;
   }
 
   .page > #quartz-body .page-header {
     margin-top: 1.25rem !important;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.75rem !important;
   }
 
   .page > #quartz-body .center {
