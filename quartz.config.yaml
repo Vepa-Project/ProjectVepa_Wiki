@@ -1,0 +1,58 @@
+extends: default
+
+configuration:
+  pageTitle: "ProjectVepa Wiki"
+  pageTitleSuffix: " - ProjectVepa Wiki"
+  enableSPA: true
+  enablePopovers: true
+  locale: "ja-JP"
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    fontOrigin: "local"
+    cdnCaching: false
+    typography:
+      header: '"Linux Libertine", "Georgia", "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif'
+      body: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif'
+      code: '"Consolas", "Monaco", "Menlo", monospace'
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#eaecf0"
+        gray: "#72777d"
+        darkgray: "#202122"
+        dark: "#000000"
+        secondary: "#3366cc"
+        tertiary: "#795cb2"
+        highlight: "rgba(51, 102, 204, 0.08)"
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#ffffff"
+        lightgray: "#eaecf0"
+        gray: "#72777d"
+        darkgray: "#202122"
+        dark: "#000000"
+        secondary: "#3366cc"
+        tertiary: "#795cb2"
+        highlight: "rgba(51, 102, 204, 0.08)"
+        textHighlight: "#fff23688"
+
+plugins:
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    layout:
+      position: left
+      priority: 40
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 20
