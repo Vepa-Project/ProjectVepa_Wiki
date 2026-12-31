@@ -46,6 +46,8 @@ plugins:
     enabled: false
   - source: "@quartz-community/content-meta"
     enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
   - source: "@quartz-community/table-of-contents"
     enabled: true
     layout:
