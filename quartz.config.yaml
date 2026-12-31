@@ -6,6 +6,7 @@ configuration:
   enableSPA: true
   enablePopovers: true
   locale: "ja-JP"
+  baseUrl: "vepa-project.github.io/ProjectVepa_Wiki"
   ignorePatterns:
     - private
     - templates
