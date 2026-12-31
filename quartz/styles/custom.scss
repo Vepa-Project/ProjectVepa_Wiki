@@ -1,6 +1,10 @@
 @use "./base.scss";
 
-/* OSのダークモード設定に影響されず、Wikipedia風の白地で統一する */
+/* ==========================================================================
+   ProjectVepa Wiki — Wikipedia (Vector) Style for Quartz 5
+   ========================================================================== */
+
+/* 1. カラーパレット・フォント（OSのダークモードに左右されず白地で統一） */
 :root,
 :root[saved-theme="light"],
 :root[saved-theme="dark"] {
@@ -10,87 +14,376 @@
   --darkgray: #202122;
   --dark: #000000;
   --secondary: #3366cc;
-  --tertiary: #0b0080;
+  --tertiary: #795cb2;
   --highlight: rgba(51, 102, 204, 0.08);
+  --textHighlight: #fff23688;
+
+  --wiki-border: #a2a9b1;
+  --wiki-border-light: #c8ccd1;
+  --wiki-border-subtle: #eaecf0;
+  --wiki-bg-subtle: #f8f9fa;
+  --wiki-bg-header: #eaecf0;
+  --wiki-infobox-accent: #cedff2;
+  --wiki-link: #3366cc;
+  --wiki-link-visited: #795cb2;
+  --wiki-link-red: #ba0000;
+  --wiki-text: #202122;
+  --wiki-text-muted: #54595d;
+  --wiki-serif: "Linux Libertine", "Georgia", "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --wiki-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
 }
 
-/* ブログ要素・Graph View・ダークモード切替ボタンを非表示 */
+html,
+body {
+  background-color: var(--light);
+  color: var(--wiki-text);
+  font-family: var(--wiki-sans);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* 2. ブログ要素・グラフ・ダークモード・リーダーモードを非表示 */
 .content-meta,
 .graph,
-.darkmode {
+.darkmode,
+.readermode {
   display: none !important;
 }
 
-/* 左サイドバーは背景を塗らず、Wikipedia風の細い区切り線だけにする */
+/* 3. Wikipedia風 2カラムレイアウト（左ナビ＋広い記事本文、右サイドバーは非表示） */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (min-width: 801px) {
+  .page > #quartz-body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer" !important;
+    column-gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page > #quartz-body .sidebar.right {
+    display: none !important;
+  }
+
+  .page > #quartz-body .sidebar.left {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    width: 240px;
+    padding: 1.25rem 1rem 2rem !important;
+    background-color: var(--wiki-bg-subtle);
+    border-right: 1px solid var(--wiki-border-subtle);
+    gap: 1rem;
+  }
+
+  .page > #quartz-body .page-header,
+  .page > #quartz-body .center,
+  .page > #quartz-body footer {
+    width: 100%;
+    max-width: 1020px;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+    box-sizing: border-box;
+  }
+
+  .page > #quartz-body .page-header {
+    margin-top: 1.25rem !important;
+    margin-bottom: 0.75rem;
+  }
+
+  .page > #quartz-body .center {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .page > #quartz-body .sidebar.right {
+    display: none !important;
+  }
+
+  .page > #quartz-body .sidebar.left {
+    background-color: var(--wiki-bg-subtle);
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    padding: 0.75rem 1rem !important;
+  }
+
+  .page > #quartz-body .page-header,
+  .page > #quartz-body .center,
+  .page > #quartz-body footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .page > #quartz-body .page-header {
+    margin-top: 1rem !important;
+  }
+}
+
+/* 4. 左サイドバー（サイトタイトル・検索窓・エクスプローラー・目次） */
+.page-title {
+  font-family: var(--wiki-serif);
+  font-size: 1.3rem !important;
+  font-weight: 400 !important;
+  line-height: 1.25;
+  margin: 0 0 0.25rem 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--wiki-border-subtle);
+
+  a {
+    color: var(--dark) !important;
+    text-decoration: none !important;
+    &:hover {
+      text-decoration: none !important;
+    }
+  }
+}
+
+/* 検索ボタンをWikipedia風の四角い検索欄に */
+.search {
+  min-width: 0;
+  max-width: 100%;
+
+  > .search-button {
+    background-color: var(--light) !important;
+    border: 1px solid var(--wiki-border) !important;
+    border-radius: 2px !important;
+    height: 2rem;
+    padding: 0 0.55rem;
+    font-size: 0.85rem;
+    color: var(--wiki-text-muted);
+
+    &:hover {
+      border-color: var(--wiki-link) !important;
+    }
+  }
+}
+
+/* エクスプローラー・目次をWikipedia左メニュー風に */
 .sidebar.left {
-  background-color: transparent;
-  border-right: 1px solid #eaecf0;
+  .explorer,
+  .toc {
+    margin-top: 0.25rem;
+  }
+
+  button.explorer-toggle,
+  button.toc-header,
+  .explorer h2,
+  .toc h3 {
+    font-family: var(--wiki-sans);
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    color: var(--wiki-text-muted);
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.45rem;
+    width: 100%;
+    text-align: left;
+  }
+
+  .explorer-content,
+  .toc-content {
+    font-size: 0.83rem;
+    line-height: 1.45;
+
+    ul {
+      padding-left: 0.85rem;
+      margin: 0.15rem 0;
+    }
+
+    li {
+      margin: 0.2rem 0;
+    }
+
+    a {
+      color: var(--wiki-link);
+      font-weight: 400;
+      opacity: 1;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &.active,
+      &.in-view {
+        color: var(--dark);
+        font-weight: 700;
+      }
+    }
+  }
 }
 
-/* ページタイトル（記事外） */
+/* 5. パンくず・記事タイトル・出典行 */
+.breadcrumb-container {
+  font-size: 0.8rem;
+  color: var(--wiki-text-muted);
+  margin: 0 0 0.35rem 0;
+  gap: 0.3rem;
+
+  a {
+    color: var(--wiki-link);
+    font-weight: 400;
+  }
+}
+
 h1.article-title {
-  font-family: "Linux Libertine", "Georgia", "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-weight: normal;
-  font-size: 1.9rem;
-  border-bottom: 1px solid #a2a9b1;
-  padding-bottom: 0.25rem;
-  margin-bottom: 1rem;
+  font-family: var(--wiki-serif);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.3;
+  color: var(--dark);
+  border-bottom: 1px solid var(--wiki-border);
+  padding-bottom: 0.22rem;
+  margin: 0 0 0.25rem 0;
 }
 
-/* 本文・見出し・リンク・通常の表 */
-article {
-  line-height: 1.75;
-  font-size: 0.94rem;
+.page-header::after {
+  content: "出典: ProjectVepa Wiki";
+  display: block;
+  font-size: 0.8rem;
+  color: var(--wiki-text-muted);
+  margin-top: 0.25rem;
+}
 
+/* 6. リンク（Quartz既定の角丸ハイライト背景・太字を解除しWikipedia青リンクへ） */
+a,
+a.internal,
+a.external {
+  color: var(--wiki-link);
+  font-weight: 400;
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--wiki-link);
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: var(--wiki-link-visited);
+  }
+}
+
+/* 赤リンク（未作成記事） */
+a.internal.broken,
+a.redlink {
+  color: var(--wiki-link-red) !important;
+  &:visited {
+    color: #a55858 !important;
+  }
+}
+
+/* 7. 記事本文・見出し・引用・水平線 */
+article {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--wiki-text);
+
+  p {
+    margin: 0.55rem 0 0.85rem;
+  }
+
+  /* overflow: hidden により、h2 の下線が右寄せインフォボックスを突き抜けない */
   h2 {
-    font-family: "Linux Libertine", "Georgia", "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-weight: normal;
+    font-family: var(--wiki-serif);
+    font-weight: 400;
     font-size: 1.45rem;
-    border-bottom: 1px solid #a2a9b1;
+    line-height: 1.35;
+    color: var(--dark);
+    border-bottom: 1px solid var(--wiki-border);
     padding-bottom: 0.15rem;
-    margin-top: 1.6rem;
+    margin: 1.55rem 0 0.65rem;
+    overflow: hidden;
   }
 
   h3 {
-    font-size: 1.15rem;
+    font-family: var(--wiki-sans);
+    font-size: 1.12rem;
     font-weight: 700;
-    margin-top: 1.2rem;
+    color: var(--dark);
+    margin: 1.25rem 0 0.45rem;
   }
 
-  a {
-    color: #3366cc;
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline;
-    }
+  h4 {
+    font-family: var(--wiki-sans);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 1rem 0 0.35rem;
   }
 
-  table:not(.infobox):not(.infobox-table) {
+  ul,
+  ol {
+    margin: 0.4rem 0 0.9rem;
+    padding-left: 1.6rem;
+  }
+
+  li {
+    margin: 0.2rem 0;
+  }
+
+  hr {
+    border: none;
+    height: 1px;
+    background-color: var(--wiki-border);
+    margin: 1.5rem 0;
+  }
+
+  blockquote {
+    margin: 0.85rem 0 0.85rem 1.5rem;
+    padding: 0.25rem 0.9rem;
+    border-left: 3px solid var(--wiki-border-light);
+    color: var(--wiki-text);
+    background-color: transparent;
+  }
+
+  /* 通常テーブル（Wikipediaの wikitable 風） */
+  table:not(.infobox):not(.infobox-table):not(.navbox) {
     border-collapse: collapse;
-    border: 1px solid #a2a9b1;
-    background-color: #f8f9fa;
-    font-size: 0.9rem;
+    border: 1px solid var(--wiki-border);
+    background-color: var(--wiki-bg-subtle);
+    color: var(--wiki-text);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 1rem 0;
 
     th {
-      background-color: #eaecf0;
-      border: 1px solid #a2a9b1;
-      padding: 0.4rem 0.6rem;
+      background-color: var(--wiki-bg-header);
+      border: 1px solid var(--wiki-border);
+      padding: 0.4rem 0.65rem;
+      font-weight: 700;
+      text-align: center;
     }
+
     td {
-      border: 1px solid #a2a9b1;
-      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--wiki-border);
+      padding: 0.4rem 0.65rem;
+      vertical-align: top;
     }
   }
 }
 
-/* インフォボックス：Quartzの自動ラッパー(.table-container)ごと右寄せして本文を左に回り込ませる */
+/* 8. インフォボックス（右寄せ・本文回り込み） */
 .table-container:has(> table.infobox),
 .table-container:has(> table.infobox-table),
 aside.infobox {
   float: right;
   clear: right;
   width: 290px;
-  margin: 0 0 1rem 1.5rem;
+  margin: 0.15rem 0 1rem 1.5rem;
   overflow: visible;
 }
 
@@ -104,29 +397,62 @@ table.infobox-table {
   width: 100%;
   margin: 0;
   border-collapse: collapse;
-  border: 1px solid #a2a9b1;
-  background-color: #f8f9fa;
-  font-size: 0.85rem;
+  border: 1px solid var(--wiki-border);
+  background-color: var(--wiki-bg-subtle);
+  color: var(--wiki-text);
+  font-size: 0.83rem;
   line-height: 1.45;
 
   th.infobox-title {
-    background-color: #cedff2;
-    color: #111;
+    background-color: var(--wiki-infobox-accent);
+    color: var(--dark);
     text-align: center;
     font-size: 1rem;
-    font-weight: bold;
+    font-weight: 700;
     padding: 0.45rem 0.6rem;
-    border-bottom: 1px solid #a2a9b1;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  th.infobox-subheader,
+  td.infobox-subheader {
+    background-color: #e6eef7;
+    color: var(--dark);
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--wiki-border-light);
+  }
+
+  th.infobox-section {
+    background-color: var(--wiki-bg-header);
+    color: var(--dark);
+    text-align: center;
+    font-weight: 700;
+    padding: 0.3rem 0.5rem;
+    border-top: 1px solid var(--wiki-border-light);
+    border-bottom: 1px solid var(--wiki-border-light);
   }
 
   td.infobox-image {
     text-align: center;
-    padding: 0.5rem;
-    border-bottom: 1px solid #a2a9b1;
+    padding: 0.55rem 0.5rem;
+    background-color: var(--light);
+    border-bottom: 1px solid var(--wiki-border);
+
     img {
-      margin: 0 auto 0.25rem;
+      margin: 0 auto 0.3rem;
       display: block;
       max-width: 100%;
+      height: auto;
+      border-radius: 0;
+    }
+
+    small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--wiki-text-muted);
+      line-height: 1.35;
     }
   }
 
@@ -135,14 +461,20 @@ table.infobox-table {
     text-align: left;
     vertical-align: top;
     padding: 0.35rem 0.5rem;
-    border-bottom: 1px solid #dcdcdc;
-    font-weight: 600;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+    font-weight: 700;
+    background-color: transparent;
   }
 
   td {
     vertical-align: top;
     padding: 0.35rem 0.5rem;
-    border-bottom: 1px solid #dcdcdc;
+    border-bottom: 1px solid var(--wiki-border-subtle);
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: none;
   }
 }
 
@@ -153,5 +485,248 @@ table.infobox-table {
     float: none;
     width: 100%;
     margin: 0 0 1rem 0;
+  }
+}
+
+/* 9. Wikipedia定番パーツ（Hatnote・サムネイル枠・Ambox・Navbox） */
+
+/* 曖昧さ回避・詳細参照行（Hatnote） */
+.hatnote {
+  padding-left: 1.6em;
+  margin-bottom: 0.65rem;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--wiki-text);
+}
+
+/* サムネイル画像枠 */
+figure.thumb,
+div.thumb {
+  border: 1px solid var(--wiki-border-light);
+  background-color: var(--wiki-bg-subtle);
+  padding: 4px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--wiki-text);
+  margin: 0.5rem 0 1rem;
+  max-width: 260px;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--wiki-border-light);
+    border-radius: 0;
+    margin: 0 auto;
+  }
+
+  figcaption,
+  .thumbcaption {
+    padding: 0.35rem 0.25rem 0.15rem;
+    text-align: left;
+  }
+
+  &.tright {
+    float: right;
+    clear: right;
+    margin: 0.25rem 0 1rem 1.4rem;
+  }
+
+  &.tleft {
+    float: left;
+    clear: left;
+    margin: 0.25rem 1.4rem 1rem 0;
+  }
+}
+
+@media (max-width: 800px) {
+  figure.thumb.tright,
+  figure.thumb.tleft,
+  div.thumb.tright,
+  div.thumb.tleft {
+    float: none;
+    max-width: 100%;
+    margin: 0.5rem auto 1rem;
+  }
+}
+
+/* Obsidian Callout を Wikipedia の記事メッセージボックス（ambox）風に */
+.callout {
+  border: 1px solid var(--wiki-border) !important;
+  border-left: 10px solid var(--wiki-link) !important;
+  border-radius: 0 !important;
+  background-color: #fbfbfb !important;
+  box-shadow: none !important;
+  padding: 0.5rem 0.9rem !important;
+  margin: 0.85rem 0 !important;
+  font-size: 0.88rem;
+
+  &[data-callout="warning"],
+  &[data-callout="caution"] {
+    border-left-color: #f28500 !important;
+  }
+
+  &[data-callout="danger"],
+  &[data-callout="failure"],
+  &[data-callout="bug"] {
+    border-left-color: #b32424 !important;
+  }
+
+  &[data-callout="tip"],
+  &[data-callout="success"] {
+    border-left-color: #14866d !important;
+  }
+
+  .callout-title {
+    color: var(--dark) !important;
+    font-weight: 700;
+    padding: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .callout-content {
+    color: var(--wiki-text);
+    padding: 0;
+  }
+}
+
+/* 下部ナビゲーションボックス（Navbox） */
+table.navbox {
+  clear: both;
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--wiki-border);
+  background-color: #fdfdfd;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  margin: 1.5rem 0 0.75rem;
+
+  th.navbox-title {
+    background-color: var(--wiki-infobox-accent);
+    color: var(--dark);
+    text-align: center;
+    font-weight: 700;
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  th.navbox-group {
+    width: 20%;
+    background-color: var(--wiki-bg-header);
+    text-align: right;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--wiki-border-light);
+    white-space: nowrap;
+  }
+
+  td.navbox-list {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--wiki-border-light);
+    background-color: var(--light);
+  }
+}
+
+/* 10. タグを Wikipedia 末尾の「カテゴリ」枠に整形 */
+ul.tags {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  background-color: var(--wiki-bg-subtle);
+  border: 1px solid var(--wiki-border);
+  padding: 0.4rem 0.75rem;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.83rem;
+  list-style: none;
+
+  &::before {
+    content: "カテゴリ:";
+    color: var(--wiki-text);
+    font-weight: 400;
+    margin-right: 0.5rem;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+
+    &:not(:last-child)::after {
+      content: "|";
+      color: var(--wiki-border);
+      margin: 0 0.5rem;
+    }
+  }
+
+  a.tag-link {
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: var(--wiki-link) !important;
+    font-weight: 400;
+
+    &::before {
+      content: "" !important;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* 11. 脚注・リンク元・フッター */
+section.footnotes {
+  clear: both;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wiki-border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+
+  ol {
+    padding-left: 1.5rem;
+  }
+}
+
+.backlinks {
+  clear: both;
+  margin-top: 1.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wiki-border-subtle);
+
+  h3 {
+    font-family: var(--wiki-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wiki-text-muted);
+    margin: 0 0 0.4rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+}
+
+footer {
+  clear: both;
+  border-top: 1px solid var(--wiki-border);
+  margin-top: 2rem !important;
+  padding-top: 0.85rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--wiki-text-muted);
+  opacity: 1 !important;
+
+  a {
+    color: var(--wiki-link);
   }
 }
